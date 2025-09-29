@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Arrazo Architecture Design System - Elegant & Sophisticated */
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 5%;
+    
+    /* Elegant Palette */
+    --primary: 0 0% 5%; /* Deep Black */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 0 0% 96%; /* Soft Gray */
+    --secondary-foreground: 0 0% 5%;
+    
+    --accent: 45 100% 51%; /* Golden Accent */
+    --accent-foreground: 0 0% 5%;
+    
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 45%;
+    
+    /* UI Elements */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 5%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 5%;
+    
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 45 100% 51%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --radius: 0.75rem;
+    
+    /* Elegant Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(0 0% 5%), hsl(0 0% 15%));
+    --gradient-golden: linear-gradient(135deg, hsl(45 100% 51%), hsl(38 92% 45%));
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%), hsl(0 0% 98%));
+    
+    /* Elegant Shadows */
+    --shadow-elegant: 0 25px 50px -12px hsl(0 0% 0% / 0.08);
+    --shadow-golden: 0 10px 30px -10px hsl(45 100% 51% / 0.15);
+    --shadow-card: 0 4px 20px -2px hsl(0 0% 0% / 0.05);
+    
+    /* Animation Variables */
+    --transition-elegant: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-quick: all 0.2s ease-out;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Improved contrast for dark mode */
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 6.5%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 6.5%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 20%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 20%;
+    --muted-foreground: 215 20.2% 75%;
+
+    /* Golden accent preserved for brand consistency */
+    --accent: 45 100% 51%;
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 25%;
+    --input: 217.2 32.6% 25%;
+    --ring: 45 100% 51%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  /* Elegant Button Variants */
+  .btn-hero {
+    @apply bg-gradient-to-r from-accent to-accent/90 text-accent-foreground 
+           px-8 py-4 rounded-lg font-semibold text-lg shadow-[var(--shadow-golden)]
+           hover:shadow-[var(--shadow-elegant)] transition-[var(--transition-elegant)]
+           hover:scale-105 active:scale-95;
+  }
+  
+  .btn-outline-elegant {
+    @apply border-2 border-primary text-primary bg-transparent px-6 py-3 rounded-lg
+           font-medium hover:bg-primary hover:text-primary-foreground
+           transition-[var(--transition-elegant)] hover:shadow-[var(--shadow-card)];
+  }
+  
+  /* Hero Section Styles */
+  .hero-gradient {
+    background: var(--gradient-subtle);
+  }
+  
+  /* Card Hover Effects */
+  .card-hover {
+    @apply transition-[var(--transition-elegant)] hover:shadow-[var(--shadow-elegant)]
+           hover:-translate-y-2 cursor-pointer;
+  }
+  
+  /* Golden Accent Elements */
+  .golden-accent {
+    @apply text-accent font-medium;
+  }
+  
+  /* Section Spacing */
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+  
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
